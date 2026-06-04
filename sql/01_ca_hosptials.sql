@@ -1,0 +1,18 @@
+CREATE OR REPLACE TABLE `wildfire_analytics.ca_hospitals` AS
+SELECT
+  NAME,
+  ADDRESS,
+  CITY,
+  STATE,
+  ZIP,
+  BEDS,
+  TRAUMA,
+  LATITUDE,
+  LONGITUDE,
+  ST_GEOGPOINT(LONGITUDE, LATITUDE) AS hospital_geo
+FROM
+  `wildfire_analytics.raw_hospitals`
+WHERE
+  STATE = 'CA'
+  AND LATITUDE IS NOT NULL
+  AND LONGITUDE IS NOT NULL;
